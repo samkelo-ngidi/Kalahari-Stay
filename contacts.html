@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacts | Kalahari Stay</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --brand: #FF385C;
+      --brand-dark: #E00B41;
+      --brand-soft: #FFF0F3;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1DA851;
+      --bg: #FFFFFF;
+      --bg-soft: #F7F7F7;
+      --ink: #222222;
+      --muted: #717171;
+      --border: #DDDDDD;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* NAVIGATION BAR */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--brand);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-menu a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--ink);
+      border-bottom-color: var(--brand);
+    }
+
+    .nav-cta {
+      background: var(--brand);
+      color: #FFFFFF !important;
+      padding: 10px 18px !important;
+      border-radius: 999px;
+      border-bottom: none !important;
+      font-weight: 600 !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-cta:hover {
+      background: var(--brand-dark);
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 1.4rem;
+      color: var(--ink);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* PAGE BANNER */
+    .page-banner {
+      padding: 68px 0 56px;
+      background:
+        linear-gradient(120deg, rgba(34, 34, 34, 0.82), rgba(255, 56, 92, 0.52)),
+        #222222;
+      color: #FFFFFF;
+    }
+
+    .banner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FFD166;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .page-banner h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .page-banner p {
+      max-width: 650px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.05rem;
+    }
+
+    /* CONTACT LAYOUT */
+    .section {
+      padding: 64px 0 76px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-info > p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .contact-cards {
+      display: grid;
+      gap: 14px;
+    }
+
+    .info-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .info-card:hover {
+      border-color: var(--brand);
+      box-shadow: var(--shadow);
+    }
+
+    .info-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+    }
+
+    .info-icon.wa {
+      background: #E8FBEF;
+      color: #1DA851;
+    }
+
+    .info-card strong {
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    .info-card span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* AIRBNB BOOKING CALLOUT */
+    .airbnb-box {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .airbnb-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .airbnb-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* ENQUIRY FORM */
+    .form-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .form-card > p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--bg);
+      transition: border-color 0.15s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      border: none;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #FFFFFF;
+      margin-top: 10px;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #E8FBEF;
+      color: #14532D;
+      border: 1px solid #BBF7D0;
+      font-size: 0.92rem;
+    }
+
+    .form-status.show {
+      display: block;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      padding: 26px 0;
+      background: #F7F7F7;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-wrap,
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* MOBILE */
+    @media (max-width: 820px) {
+      .contact-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 4%;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <i class="fa-solid fa-house-chimney"></i>
+        <span>kalahari stay</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+<nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="location.html" class="active">Location</a>
+        <a href="contacts.html" class="nav-cta">
+          <i class="fa-brands fa-whatsapp"></i> Contacts
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+      <div class="container">
+        <div class="banner-tag"><i class="fa-solid fa-phone"></i> Our Contacts</div>
+        <h1>Get in touch or book your stay</h1>
+        <p>Reach out directly on WhatsApp, phone, or email—or book securely through our official Airbnb listing.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT DETAILS + FORM -->
+    <section class="section">
+      <div class="container contact-grid">
+
+        <!-- LEFT: DIRECT CONTACT CARDS -->
+        <div class="contact-info">
+          <h2>Reach us directly</h2>
+          <p>Replace these sample Botswana details with your uncle's real contact info before publishing.</p>
+
+          <div class="contact-cards">
+            <a class="info-card" id="waCard" href="https://wa.me/26771234567?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20stay%20at%20Kalahari%20Stay." target="_blank" rel="noopener noreferrer">
+              <div class="info-icon wa"><i class="fa-brands fa-whatsapp"></i></div>
+              <div>
+                <strong>WhatsApp Chat</strong>
+                <span>+267 71 234 567 · Fastest reply</span>
+              </div>
+            </a>
+
+            <a class="info-card" href="tel:+26771234567">
+              <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <strong>Phone Call</strong>
+                <span>+267 71 234 567</span>
+              </div>
+            </a>
+
+            <a class="info-card" href="mailto:bookings@kalaharistay.co.bw">
+              <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <strong>Email</strong>
+                <span>bookings@kalaharistay.co.bw</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="airbnb-box">
+            <h3><i class="fa-brands fa-airbnb" style="color: var(--brand);"></i> Prefer instant booking?</h3>
+            <p>Check live available dates and book safely with Airbnb guest protection.</p>
+            <!-- Replace href with your uncle's real Airbnb listing URL -->
+            <a href="https://www.airbnb.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> View &amp; Book on Airbnb
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: ENQUIRY FORM -->
+        <div class="form-card">
+          <h2>Send a booking enquiry</h2>
+          <p>Fill in your dates below and send it straight to us on WhatsApp or save a quick enquiry.</p>
+
+          <form id="enquiryForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guestName">Full Name</label>
+                <input type="text" id="guestName" placeholder="e.g. Thabo Molefe" required>
+              </div>
+              <div class="form-group">
+                <label for="guestPhone">Phone or Email</label>
+                <input type="text" id="guestPhone" placeholder="+267 ... or email" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="checkIn">Check-in Date</label>
+                <input type="date" id="checkIn" required>
+              </div>
+              <div class="form-group">
+                <label for="checkOut">Check-out Date</label>
+                <input type="date" id="checkOut" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="guests">Number of Guests</label>
+              <select id="guests">
+                <option value="1 guest">1 guest</option>
+                <option value="2 guests" selected>2 guests</option>
+                <option value="3 guests">3 guests</option>
+                <option value="4+ guests">4+ guests</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message / Special Requests</label>
+              <textarea id="message" placeholder="Ask about room availability, early check-in, or directions..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-regular fa-paper-plane"></i> Send Enquiry
+            </button>
+
+            <button type="button" id="sendWaBtn" class="btn btn-whatsapp">
+              <i class="fa-brands fa-whatsapp"></i> Send This Enquiry via WhatsApp
+            </button>
+
+            <div class="form-status" id="formStatus" role="status">
+              <i class="fa-solid fa-circle-check"></i> Thanks! Your enquiry is ready—click the green WhatsApp button above to send it directly to the host.
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© <span id="year"></span> Kalahari Stay · Botswana</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="location.html">Location</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu & footer year
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
+    const yearEl = document.getElementById("year");
+
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    if (menuBtn && navMenu) {
+      menuBtn.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    // Replace with your uncle's real Botswana WhatsApp number (no + sign or spaces)
+    const WHATSAPP_NUMBER = "26771234567";
+
+    const enquiryForm = document.getElementById("enquiryForm");
+    const sendWaBtn = document.getElementById("sendWaBtn");
+    const formStatus = document.getElementById("formStatus");
+
+    function buildWhatsAppMessage() {
+      const name = document.getElementById("guestName").value.trim() || "a guest";
+      const contact = document.getElementById("guestPhone").value.trim() || "not provided";
+      const checkIn = document.getElementById("checkIn").value || "TBC";
+      const checkOut = document.getElementById("checkOut").value || "TBC";
+      const guests = document.getElementById("guests").value;
+      const message = document.getElementById("message").value.trim() || "Checking availability.";
+
+      return (
+        `Hello Kalahari Stay! My name is ${name}.\n` +
+        `Check-in: ${checkIn}\n` +
+        `Check-out: ${checkOut}\n` +
+        `Guests: ${guests}\n` +
+        `Contact: ${contact}\n` +
+        `Message: ${message}`
+      );
+    }
+
+    enquiryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formStatus.classList.add("show");
+    });
+
+    sendWaBtn.addEventListener("click", () => {
+      const text = encodeURIComponent(buildWhatsAppMessage());
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
