@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Location | Kalahari Stay</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --brand: #FF385C;
+      --brand-dark: #E00B41;
+      --brand-soft: #FFF0F3;
+      --bg: #FFFFFF;
+      --bg-soft: #F7F7F7;
+      --ink: #222222;
+      --muted: #717171;
+      --border: #DDDDDD;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* NAVIGATION BAR */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--brand);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-menu a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--ink);
+      border-bottom-color: var(--brand);
+    }
+
+    .nav-cta {
+      background: var(--brand);
+      color: #FFFFFF !important;
+      padding: 10px 18px !important;
+      border-radius: 999px;
+      border-bottom: none !important;
+      font-weight: 600 !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-cta:hover {
+      background: var(--brand-dark);
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 1.4rem;
+      color: var(--ink);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* PAGE BANNER */
+    .page-banner {
+      padding: 68px 0 56px;
+      background:
+        linear-gradient(120deg, rgba(34, 34, 34, 0.82), rgba(255, 56, 92, 0.52)),
+        #222222;
+      color: #FFFFFF;
+    }
+
+    .banner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FFD166;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .page-banner h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .page-banner p {
+      max-width: 650px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.05rem;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: 1.85rem;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* MAP + ADDRESS GRID */
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .map-frame {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 360px;
+      box-shadow: var(--shadow);
+      background: var(--bg-soft);
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      border: 0;
+      display: block;
+    }
+
+    .address-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .address-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .detail-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .detail-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .detail-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+    }
+
+    .detail-item strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .detail-item span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #FFFFFF;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark);
+    }
+
+    /* LANDMARKS & DIRECTIONS */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .distance-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      padding: 26px 0;
+      background: #F7F7F7;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-wrap,
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* MOBILE */
+    @media (max-width: 820px) {
+      .map-grid,
+      .cards-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 4%;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <i class="fa-solid fa-house-chimney"></i>
+        <span>kalahari stay</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="About.html">About Us</a>
+        <a href="Gallery.html">Gallery</a>
+        <a href="Location.html" class="active">Location</a>
+        <a href="contacts.html" class="nav-cta">
+          <i class="fa-brands fa-whatsapp"></i> Contacts
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+      <div class="container">
+        <div class="banner-tag"><i class="fa-solid fa-location-dot"></i> Where We Are Located</div>
+        <h1>Easy to find, close to everything</h1>
+        <p>Located in a quiet residential neighbourhood in Botswana with quick access to main roads, shops, and local attractions.</p>
+      </div>
+    </section>
+
+    <!-- EMBEDDED MAP + ADDRESS -->
+    <section class="section">
+      <div class="container map-grid">
+        <div class="map-frame">
+          <!-- Later, replace the src below with your uncle's exact Google Maps embed link -->
+          <iframe
+            title="Map of Gaborone, Botswana"
+            src="https://maps.google.com/maps?q=Gaborone,+Botswana&t=&z=12&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <aside class="address-card">
+          <div>
+            <h2>Guest House Address</h2>
+            <p style="color: var(--muted); font-size: 0.95rem;">Replace these placeholder details once your uncle sends the exact plot number and town.</p>
+
+            <div class="detail-list">
+              <div class="detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-map-pin"></i></div>
+                <div>
+                  <strong>Plot 1234, Sample Street</strong>
+                  <span>Gaborone, Botswana</span>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-route"></i></div>
+                <div>
+                  <strong>Main Road Access</strong>
+                  <span>5 minutes off the main highway</span>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-square-parking"></i></div>
+                <div>
+                  <strong>Gated Parking</strong>
+                  <span>Free secure on-site yard parking</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://maps.google.com/maps?q=Gaborone,+Botswana" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <i class="fa-solid fa-diamond-turn-right"></i> Open in Google Maps
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- NEARBY LANDMARKS -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nearby Landmarks</h2>
+          <p>Approximate drive times from the guest house (update with exact minutes later).</p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <div class="card-icon"><i class="fa-solid fa-plane-arrival"></i></div>
+            <h3>Airport &amp; Transit</h3>
+            <span class="distance-tag">~20 min drive</span>
+            <p>Convenient access to the airport and major bus terminals for travelling guests.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+            <h3>Shops &amp; Restaurants</h3>
+            <span class="distance-tag">~10 min drive</span>
+            <p>Close to supermarkets, pharmacies, petrol stations, and local dining spots.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon"><i class="fa-solid fa-paw"></i></div>
+            <h3>Nature &amp; Sightseeing</h3>
+            <span class="distance-tag">~15 min drive</span>
+            <p>Easy jump-off point for local nature reserves, hiking hills, and cultural sights.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRIVING DIRECTIONS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Driving Directions</h2>
+          <p>Simple landmarks to guide you straight to our gate.</p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <div class="card-icon"><i class="fa-solid fa-1"></i></div>
+            <h3>From the Main Highway</h3>
+            <p>Take the main turn-off toward town and stay on the tarred road for about 3 km past the filling station.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon"><i class="fa-solid fa-2"></i></div>
+            <h3>Turn at the Landmark</h3>
+            <p>At the traffic lights near the shopping centre, turn right into the quiet residential road.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon"><i class="fa-solid fa-3"></i></div>
+            <h3>Arrival &amp; Gate Check-In</h3>
+            <p>Look for the walled yard with the brown gate. Send a quick WhatsApp message 10 minutes before you arrive.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© <span id="year"></span> Kalahari Stay · Botswana</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contacts</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
+    const yearEl = document.getElementById("year");
+
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    if (menuBtn && navMenu) {
+      menuBtn.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+  </script>
+</body>
+</html>
